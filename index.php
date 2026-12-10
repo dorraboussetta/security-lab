@@ -5,7 +5,21 @@
 // This is your first coding task. Build the central entry point
 // and router here yourself. No routing code is supplied.
 // ============================================================
-
+declare(strict_types=1); 
+ 
+session_start(); 
+ 
+require_once __DIR__ . '/controllers/AuthController.php'; 
+ 
+$authController = new AuthController(); 
+ 
+$action = $_GET['action'] ?? 'home'; 
+switch ($action) { 
+  default: 
+        http_response_code(404); 
+        echo '404 - Page not found'; 
+        break; 
+};
 
 // TODO [Partie 3.3]: Implement the central entry point.
 // TODO [Partie 3.3 / 5.5]: Integrate session.php here before output and routing.

@@ -7,7 +7,6 @@ class Database
     public static function getConnexion(): PDO
     {
         if (self::$pdo === null) {
-            // Local development credentials: change these to match your MySQL setup.
             $host = '127.0.0.1';
             $database = 'security_lab';
             $username = 'root';
