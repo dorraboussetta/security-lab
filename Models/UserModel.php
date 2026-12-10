@@ -10,9 +10,7 @@ class UserModel
     private string $createdAt = '';
     private string $bio = '';
 
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     public function getId(): int
     {
@@ -84,6 +82,36 @@ class UserModel
         $this->bio = $bio;
     }
 
-    // TODO [Partie 3.1]: Implement fromArray() to map a database row to a UserModel.
+    public static function fromArray(array $row): self
+    {
+        $user = new self();
+        $user->setId((int) ($row['id'] ?? 0));
+
+        $user->setUsername(
+            (string) ($row['username'] ?? '')
+        );
+
+        $user->setEmail(
+            (string) ($row['email'] ?? '')
+        );
+
+        $user->setPassword(
+            (string) ($row['password'] ?? '')
+        );
+
+        $user->setRole(
+            (string) ($row['role'] ?? 'user')
+        );
+
+        $user->setCreatedAt(
+            (string) ($row['created_at'] ?? '')
+        );
+
+        $user->setBio(
+            (string) ($row['bio'] ?? '')
+        );
+
+        return $user;
+    }
     // Include the additional bio field used in the profile exercise.
 }
