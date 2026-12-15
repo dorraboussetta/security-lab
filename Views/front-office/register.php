@@ -1,6 +1,7 @@
 <?php
-// TODO [3.4 / 4.2]: Integrate this view with the appropriate shared layout.
+// TODO [4.2]: Integrate this view with the appropriate shared layout.
 // TODO: Keep all application logic outside this view.
+ob_start();
 ?>
 <section class="card auth-card">
     <span class="eyebrow">01 / Register</span>
@@ -32,3 +33,9 @@
     <?php // TODO [Partie 4.2]: Connect the login link. ?>
     <p class="switch-text">Already have an account? <span class="link-look">Sign in</span></p>
 </section>
+
+<?php 
+$content = ob_get_clean();
+$title = 'Register';
+require __DIR__ . '/layout.php';
+?>

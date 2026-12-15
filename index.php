@@ -1,10 +1,7 @@
 <?php
 
-// ============================================================
-// TODO IMPORTANT [Partie 3.3] — START HERE: IMPLEMENT ROUTING
-// This is your first coding task. Build the central entry point
-// and router here yourself. No routing code is supplied.
-// ============================================================
+// [Partie 3.3]: Implement the central entry point.
+
 declare(strict_types=1); 
  
 session_start(); 
@@ -21,7 +18,6 @@ switch ($action) {
         break; 
 };
 
-// TODO [Partie 3.3]: Implement the central entry point.
 // TODO [Partie 3.3 / 5.5]: Integrate session.php here before output and routing.
 // The session initialization and configuration exercises are in session.php.
 // TODO [Partie 7.5]: Add HTTP security headers.

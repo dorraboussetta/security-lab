@@ -1,6 +1,7 @@
 <?php
-// TODO [3.4 / 5.3]: Integrate this view with the appropriate shared layout.
+// TODO [5.3]: Integrate this view with the appropriate shared layout.
 // TODO: Keep all application logic outside this view.
+ob_start();
 ?>
 <?php // TODO [Partie 5.3 / 6.3]: Ensure this view is rendered only after the proper access checks. Prevent direct access to protected views in the finished lab. ?>
 <section class="card wide-card">
@@ -16,3 +17,9 @@
         <button class="button secondary" type="button" disabled>Log out</button>
     </div>
 </section>
+
+<?php 
+$content = ob_get_clean();
+$title = 'User Space';
+require __DIR__ . '/layout.php';
+?>

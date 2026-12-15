@@ -1,6 +1,8 @@
 <?php
-// TODO [3.4 / Extension]: Integrate this view with the appropriate shared layout.
+// TODO [Extension]: Integrate this view with the appropriate shared layout.
 // TODO: Keep all application logic outside this view.
+
+ob_start();
 ?>
 <?php // TODO [Extension]: Require authentication and enforce account ownership before rendering or updating. Prevent direct access in the finished lab. ?>
 <section class="card auth-card">
@@ -26,3 +28,9 @@
     <?php // TODO [Extension]: Connect cancel/back navigation. ?>
     <p class="switch-text"><span class="link-look">Back to profile</span></p>
 </section>
+
+<?php 
+$content = ob_get_clean();
+$title = 'Edit Profile';
+require __DIR__ . '/layout.php';
+?>
