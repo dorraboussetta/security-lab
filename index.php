@@ -2,20 +2,41 @@
 
 // [Partie 3.3]: Implement the central entry point.
 
-declare(strict_types=1); 
- 
-session_start(); 
- 
-require_once __DIR__ . '/controllers/AuthController.php'; 
- 
-$authController = new AuthController(); 
- 
-$action = $_GET['action'] ?? 'home'; 
-switch ($action) { 
-  default: 
-        http_response_code(404); 
-        echo '404 - Page not found'; 
-        break; 
+declare(strict_types=1);
+
+session_start();
+
+require_once __DIR__ . '/Controllers/AuthController.php';
+
+$authController = new AuthController();
+
+$action = $_GET['action'] ?? 'home';
+switch ($action) {
+
+  case 'register':
+    if (AuthController::isAuthenticated()) {
+      header('Location: index.php?action=dashboard');
+      exit;
+    }
+    $errors = [];
+    $old = [];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+      $errors = $authController->register($_POST);
+      $old = ['username' => $_POST['username'] ?? '', 'email' => $_POST['email'] ?? ''];
+
+      if (empty($errors)) {
+        header('Location: index.php?action=login&registered=1');
+        exit;
+      }
+    }
+    require __DIR__ . '/Views/front-office/register.php';   // case 'register'  (same idea in case 'login') 
+    break;
+
+  default:
+    http_response_code(404);
+    echo '404 - Page not found';
+    break;
 };
 
 // TODO [Partie 3.3 / 5.5]: Integrate session.php here before output and routing.

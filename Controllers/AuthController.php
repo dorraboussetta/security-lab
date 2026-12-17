@@ -109,7 +109,7 @@ class AuthController
 
     // TODO [Partie 4.1]: Implement register(): submitted data, validation,
     // duplicate accounts, password storage, default role and errors.
-
+    
     // TODO [Partie 5.1]: Implement findByEmail() and login().
     // TODO [Partie 5.1]: Verify credentials, use generic errors, initialize
     // authenticated session state and protect against session fixation.
