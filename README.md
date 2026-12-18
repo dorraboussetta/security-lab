@@ -31,12 +31,12 @@ The initial MVC scaffold and visual interfaces were generated with AI assistance
 
 Check off each item only after implementing, understanding and testing it.
 
-- [ ] Routing
-- [ ] Registration and validation
-- [ ] Password hashing and verification
+- [x] Routing
+- [x] Registration and validation
+- [x] Password hashing and verification
 - [ ] Authentication
 - [ ] Sessions and cookies
-- [ ] Session fixation prevention
+- [x] Session fixation prevention
 - [ ] Session expiration and logout
 - [ ] Role-based access control
 - [ ] SQL injection prevention
