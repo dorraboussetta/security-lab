@@ -22,7 +22,7 @@ ob_start();
     ?>
     <?php // TODO [Partie 7.4]: Add a CSRF hidden field once token generation is implemented. 
     ?>
-    <form method="POST" action="../../index.php?action=login">
+    <form method="POST" action="index.php?action=login">
         <div class="field">
             <label for="email">Email address</label>
             <input id="email" name="email" type="email" placeholder="you@example.com">
@@ -31,11 +31,9 @@ ob_start();
             <label for="password">Password</label>
             <input id="password" name="password" type="password" placeholder="Enter a test password">
         </div>
-        <button class="button" type="submit" disabled>Sign in</button>
+        <button class="button" type="submit">Sign in</button>
     </form>
-    <?php // TODO [Partie 4.4]: Connect the registration link. 
-    ?>
-    <p class="switch-text">Don't have an account? <span class="link-look">Register</span></p>
+    <p class="switch-text">Don't have an account? <a class="link-look" href="action="index.php?action=login">Register</a></p>
 </section>
 
 <?php

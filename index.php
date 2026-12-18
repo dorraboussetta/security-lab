@@ -33,10 +33,33 @@ switch ($action) {
     require __DIR__ . '/Views/front-office/register.php';   // case 'register'  (same idea in case 'login') 
     break;
 
+  // ---------------- LOGIN ---------------- 
   case 'login':
+    if (AuthController::isAuthenticated()) {
+      header('Location: index.php?action=dashboard');
+      exit;
+    }
+
     $errors = [];
-    require __DIR__ . '/views/front-office/login.php';
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+      $errors = $authController->login($_POST);
+
+      if (empty($errors)) {
+        $redirect = ($_SESSION['role'] ?? '') === 'admin' ? 'admin' : 'dashboard';
+        header('Location: index.php?action=' . $redirect);
+        exit;
+      }
+    }
+
+    require __DIR__ . '/views/login.php';
     break;
+
+  // ---------------- LOGOUT ---------------- 
+  case 'logout':
+    $authController->logout();
+    header('Location: index.php?action=login');
+    exit;
 
   default:
     http_response_code(404);

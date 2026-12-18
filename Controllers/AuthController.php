@@ -107,14 +107,70 @@ class AuthController
 
     // TODO [7.2]: Write the database queries and protect them against SQL injection.
 
-    // TODO [Partie 4.1]: Implement register(): submitted data, validation,
-    // duplicate accounts, password storage, default role and errors.
-    
-    // TODO [Partie 5.1]: Implement findByEmail() and login().
-    // TODO [Partie 5.1]: Verify credentials, use generic errors, initialize
-    // authenticated session state and protect against session fixation.
 
-    // TODO [Partie 5.1 / 5.5]: Implement logout() and clear the session cookie.
+    // ============================================================== 
+    // LOGIN 
+    // ============================================================== 
+    private function findByEmail(string $email): ?UserModel
+    {
+        $stmt = $this->db->prepare('SELECT * FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute(['email' => $email]);
+        $row = $stmt->fetch();
+
+        return $row ? UserModel::fromArray($row) : null;
+    }
+    public function login(array $post): array
+    {
+        $errors = [];
+
+        $email    = trim($post['email'] ?? '');
+        $password = $post['password'] ?? '';
+
+        if ($email === '' || $password === '') {
+            $errors[] = "Please enter your email and password.";
+            return $errors;
+        }
+
+        $user = $this->findByEmail($email);
+
+        // Deliberately generic message (never reveal whether the email exists) 
+        if (!$user || !password_verify($password, $user->getPassword())) {
+            $errors[] = "Incorrect email or password.";
+            return $errors;
+        }
+
+        // Regenerate the session ID: protects against session fixation 
+        session_regenerate_id(true);
+
+        $_SESSION['user_id']       = $user->getId();
+        $_SESSION['username']      = $user->getUsername();
+        $_SESSION['role']          = $user->getRole();
+        $_SESSION['last_activity'] = time();
+
+        return []; // success 
+    }
+
+    // ============================================================== 
+    // LOGOUT 
+    // ============================================================== 
+    public function logout(): void
+    {
+        $_SESSION = [];
+
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly']
+            );
+        }
+        session_destroy();
+    }
 
     // TODO [Partie 5.3]: Implement findById() and requireAuth().
 
