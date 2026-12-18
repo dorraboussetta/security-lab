@@ -22,9 +22,7 @@ $old = $old ?? [];
     ?>
     <?php // TODO [Partie 7.4]: Add a CSRF hidden field once token generation is implemented. 
     ?>
-    <form method="POST" action="../../index.php?action=register">
-        <?php // TODO [Partie 4.2]: Restore previous non-password values and escape them. Add form constraints as you study validation. 
-        ?>
+    <form method="POST" action="index.php?action=register">
         <div class="field">
             <label for="username">Username</label>
             <input id="username" name="username" type="text" placeholder="e.g. Alice" required value="<?= htmlspecialchars($old['username'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
@@ -41,7 +39,7 @@ $old = $old ?? [];
             <label for="password_confirm">Confirm password</label>
             <input id="password_confirm" name="password_confirm" type="password" placeholder="Repeat your test password" required autocomplete="new-password">
         </div>
-        <button class="button" type="submit" disabled>Create account</button>
+        <button class="button" type="submit">Create account</button>
     </form>
     <p class="switch-text">Already have an account? <span class="link-look"><a href="../../index.php?action=login">Sign in</a> </span></p>
 </section>

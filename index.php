@@ -33,6 +33,11 @@ switch ($action) {
     require __DIR__ . '/Views/front-office/register.php';   // case 'register'  (same idea in case 'login') 
     break;
 
+  case 'login':
+    $errors = [];
+    require __DIR__ . '/views/front-office/login.php';
+    break;
+
   default:
     http_response_code(404);
     echo '404 - Page not found';

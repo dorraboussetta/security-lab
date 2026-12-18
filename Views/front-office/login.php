@@ -5,29 +5,41 @@ ob_start();
 ?>
 <section class="card auth-card">
     <span class="eyebrow">02 / Login</span>
-    <h1>Welcome back</h1><p class="lede">Sign in to your account.</p>
-    <?php // TODO [Partie 4.4 / 5.2]: Render real success and error messages; escape dynamic text. ?>
+    <h1>Welcome back</h1>
+    <p class="lede">Sign in to your account.</p>
+    <?php if (!empty($errors)): ?>
+        <div class="alert alert-error">
+            <?php foreach ($errors as $error): ?>
+                <div><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 
-    <?php // TODO [Partie 4.4]: Display the successful registration message. ?>
-    <?php // TODO [Partie 4.4 / 5.2]: Set form action and HTTP method, and connect submission to your routing. ?>
-    <?php // TODO [Partie 7.4]: Add a CSRF hidden field once token generation is implemented. ?>
-    <form>
+    <?php if (!empty($_GET['registered'])): ?>
+        <div class="alert alert-success">Account created successfully, you can now log in.</div>
+    <?php endif; ?>
+    <?php // TODO [5.2]: Connect submission to your routing. 
+    ?>
+    <?php // TODO [Partie 7.4]: Add a CSRF hidden field once token generation is implemented. 
+    ?>
+    <form method="POST" action="../../index.php?action=login">
         <div class="field">
-    <label for="email">Email address</label>
-    <input id="email" name="email" type="email" placeholder="you@example.com">
-</div>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com">
+        </div>
         <div class="field">
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" placeholder="Enter a test password">
-</div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter a test password">
+        </div>
         <button class="button" type="submit" disabled>Sign in</button>
     </form>
-    <?php // TODO [Partie 4.4]: Connect the registration link. ?>
+    <?php // TODO [Partie 4.4]: Connect the registration link. 
+    ?>
     <p class="switch-text">Don't have an account? <span class="link-look">Register</span></p>
 </section>
 
-<?php 
+<?php
 $content = ob_get_clean();
-$title = 'Login';
+$title = 'Log In - Security Lab';
 require __DIR__ . '/layout.php';
 ?>
